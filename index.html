@@ -3,289 +3,269 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aplikasi Silsilah Keluarga Interaktif v5</title>
+  <title>Silsilah Keluarga v8 — Batik Jawa, Peprenah &amp; Mode Admin</title>
   <style>
     :root {
-      --primary: #1e3a5f;
-      --primary-light: #2e5b94;
-      --accent: #d97706;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --danger: #dc2626;
-      --male-bg: #e0f2fe;
-      --male-border: #38bdf8;
-      --female-bg: #fce7f3;
-      --female-border: #f472b6;
-      --ink: #1f1b16;
+      --primary: #3b2314;
+      --primary-light: #6b3e1e;
+      --accent: #b8862d;
+      --maroon: #7f1d1d;
+      --bg: #efe5d1;
+      --card: #fbf6ec;
+      --text: #2a190f;
+      --muted: #6f5643;
+      --border: #cbb38a;
+      --danger: #992b1d;
+      --male-bg: #e7dec8;
+      --male-border: #8b6a3e;
+      --female-bg: #f3e4d8;
+      --female-border: #b4654a;
+      --ink: #24150c;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
-    .container { max-width: 1280px; margin: 0 auto; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 18px 18px, rgba(107, 62, 30, 0.14) 2px, transparent 2.5px),
+        radial-gradient(circle at 46px 46px, rgba(184, 134, 45, 0.16) 2px, transparent 2.5px),
+        repeating-linear-gradient(45deg, rgba(59, 35, 20, 0.03) 0px, rgba(59, 35, 20, 0.03) 2px, transparent 2px, transparent 16px);
+      background-size: 64px 64px, 64px 64px, 32px 32px;
+      color: var(--text);
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .container { max-width: 1340px; margin: 0 auto; }
+
+    /* Mode Tamu vs Mode Admin */
+    body:not(.is-admin) .admin-only { display: none !important; }
+    body:not(.is-admin) .grid { grid-template-columns: 1fr; }
+    .admin-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(251, 246, 236, 0.16);
+      border: 1px solid var(--accent);
+      color: #fdf6e7;
+    }
+    body.is-admin .admin-pill { background: #14532d; border-color: #86efac; }
 
     header {
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, #2a170d 0%, #4d2d18 55%, #6d411f 100%);
+      color: #fdf6e7;
       padding: 20px 24px;
       border-radius: 12px;
-      margin-bottom: 20px;
+      border: 2px solid var(--accent);
+      box-shadow: 0 4px 14px rgba(36, 21, 12, 0.22);
+      margin-bottom: 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
     }
-    header h1 { font-size: 1.38rem; }
-    header p { font-size: 0.88rem; opacity: 0.88; }
+    header h1 { font-size: 1.36rem; font-family: Georgia, "Times New Roman", serif; }
+    header p { font-size: 0.88rem; opacity: 0.92; }
 
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     button, .btn {
-      padding: 8px 14px;
-      border: none;
+      padding: 8px 13px;
+      border: 1px solid rgba(253, 246, 231, 0.22);
       border-radius: 8px;
       cursor: pointer;
       font-weight: 600;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       transition: transform 0.15s, opacity 0.2s;
       background: var(--primary-light);
-      color: #fff;
+      color: #fdf6e7;
     }
-    button:hover { opacity: 0.92; }
+    button:hover { opacity: 0.93; }
     button:active { transform: scale(0.97); }
-    .btn-accent { background: var(--accent); }
+    .btn-accent { background: var(--accent); color: #24150c; border-color: #f3d28a; }
     .btn-danger { background: var(--danger); }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--border); }
+    .btn-outline { background: #fbf6ec; color: var(--primary); border: 1px solid var(--border); }
     .btn-sm { padding: 4px 8px; font-size: 0.75rem; }
 
+    .peprenah-bar {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(42, 25, 15, 0.06);
+    }
+    .peprenah-bar label { margin: 0; font-family: Georgia, "Times New Roman", serif; color: var(--primary); }
+    .peprenah-bar select { width: auto; min-width: 220px; background: #fffdf8; }
+    .peprenah-summary { font-size: 0.84rem; color: var(--muted); margin-left: auto; }
+
     .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
-    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } .peprenah-summary { margin-left: 0; } }
 
     .card {
       background: var(--card);
       border-radius: 12px;
       padding: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      box-shadow: inset 0 0 0 3px rgba(184, 134, 45, 0.12), 0 4px 12px rgba(42, 25, 15, 0.08);
     }
-    .card h2 { font-size: 1.08rem; margin-bottom: 14px; color: var(--primary); border-bottom: 2px solid var(--bg); padding-bottom: 6px; }
+    .card h2 {
+      font-size: 1.08rem;
+      margin-bottom: 14px;
+      color: var(--primary);
+      border-bottom: 2px solid rgba(184, 134, 45, 0.45);
+      padding-bottom: 6px;
+      font-family: Georgia, "Times New Roman", serif;
+    }
 
     .form-group { margin-bottom: 11px; }
     label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 4px; color: var(--text); }
     input, select, textarea {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 8px;
-      font-size: 0.88rem;
+      width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 0.88rem; background: #fffdf8; color: var(--text);
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary-light); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
-    .spouse-row {
-      display: grid;
-      grid-template-columns: 1fr 94px auto;
-      gap: 6px;
-      margin-bottom: 6px;
-      align-items: center;
-    }
-
+    .spouse-row { display: grid; grid-template-columns: 1fr 94px auto; gap: 6px; margin-bottom: 6px; align-items: center; }
     .photo-upload-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--bg);
-      padding: 8px;
-      border-radius: 8px;
-      border: 1px dashed #cbd5e1;
+      display: flex; align-items: center; gap: 12px; background: #f3ead8;
+      padding: 8px; border-radius: 8px; border: 1px dashed var(--accent);
     }
     .photo-preview {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #e5e7eb;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      color: var(--muted);
-      flex-shrink: 0;
+      width: 50px; height: 50px; border-radius: 50%; object-fit: cover;
+      background: #e6d8be; display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: var(--primary); flex-shrink: 0;
     }
 
-    .tabs {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .tab-btn { background: #e5e7eb; color: var(--text); }
-    .tab-btn.active { background: var(--primary); color: #fff; }
-    .search-box { margin-left: auto; max-width: 210px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+    .tab-btn { background: #e6d8be; color: var(--primary); border: 1px solid var(--border); }
+    .tab-btn.active { background: var(--primary); color: #fdf6e7; border-color: var(--accent); }
+    .search-box { margin-left: auto; max-width: 220px; }
 
     .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      padding: 8px 12px;
-      background: var(--bg);
-      border-radius: 8px;
+      display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted);
+      margin-bottom: 14px; padding: 8px 12px; background: #f3ead8; border-radius: 8px;
+      border: 1px solid rgba(184, 134, 45, 0.35);
     }
     .legend-item { display: flex; align-items: center; gap: 6px; }
-    .line-solid { width: 22px; height: 0; border-top: 2.5px solid #64748b; display: inline-block; }
-    .line-dashed { width: 22px; height: 0; border-top: 2.5px dashed #d97706; display: inline-block; }
+    .line-solid { width: 22px; height: 0; border-top: 2.5px solid #d4b475; display: inline-block; }
+    .line-dashed { width: 22px; height: 0; border-top: 2.5px dashed #e89b3c; display: inline-block; }
 
-    /* ===== VIEW 0: DARK SCHEMA DIAGRAM (IMAGE 2) ===== */
-    .schema-frame {
-      background: #17181c;
-      border: 1px solid #2d3139;
+    /* Urutan Jawa */
+    .scroll-sheet {
+      background: linear-gradient(180deg, #f8eed9 0%, #ead8b5 100%);
+      border: 2px solid var(--accent);
       border-radius: 12px;
-      padding: 14px;
-      overflow-x: auto;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      padding: 18px;
+      box-shadow: inset 0 0 0 3px rgba(127, 29, 29, 0.14);
     }
-    #schema-svg {
-      display: block;
-      width: 100%;
-      min-width: 820px;
-      height: auto;
-    }
-    .schema-line {
-      fill: none;
-      stroke: #8c929d;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    .schema-line.adopted {
-      stroke: #e59a2d;
-      stroke-dasharray: 6 5;
-    }
-    .schema-box {
-      fill: #24262b;
-      stroke: #6f7580;
-      stroke-width: 1.8;
-      rx: 10;
-      ry: 10;
-    }
-    .schema-box.adopted {
-      stroke: #e59a2d;
-      stroke-dasharray: 5 4;
-    }
-    .schema-name {
-      fill: #f3f4f6;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      text-anchor: middle;
-      dominant-baseline: central;
-    }
-    .schema-sub {
-      fill: #9ca3af;
-      font-size: 10.5px;
-      text-anchor: middle;
-    }
-    .schema-fade {
-      opacity: 0;
-      animation: schemaPop 0.45s ease forwards;
-    }
-    @keyframes schemaPop {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .scroll-title { text-align: center; font-family: Georgia, "Times New Roman", serif; color: var(--maroon); font-size: 1.25rem; margin-bottom: 4px; }
+    .scroll-sub { text-align: center; font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
+    .lineage-ladder { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .ladder-pill { background: #fffdf8; border: 1.5px solid var(--border); border-left: 6px solid var(--maroon); border-radius: 10px; padding: 9px 12px; }
+    .ladder-pill.active-gen { border-color: var(--accent); background: #fff6df; }
+    .ladder-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .ladder-term { font-family: Georgia, serif; font-weight: 700; color: var(--maroon); font-size: 0.96rem; }
+    .ladder-gen { font-size: 0.72rem; font-weight: 700; color: var(--primary); background: #e6d8be; padding: 1px 7px; border-radius: 99px; }
+    .ladder-desc { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .ladder-members { font-size: 0.8rem; color: var(--text); margin-top: 5px; font-weight: 600; }
 
-    /* ===== VIEW 1: CLASSIC VINTAGE TREE CANVAS ===== */
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .compare-card { background: #fffdf8; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; }
+    .compare-card.is-anchor { border: 2px solid var(--maroon); background: #fff5ea; }
+    .compare-head { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+    .compare-name { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+    .compare-tag { background: var(--maroon); color: #fdf6e7; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; white-space: nowrap; }
+    .compare-meta { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
+
+    /* Skema Diagram Batik Gelap */
+    .schema-frame {
+      background-color: #21150e;
+      background-image:
+        repeating-linear-gradient(-45deg, rgba(184, 134, 45, 0.08) 0px, rgba(184, 134, 45, 0.08) 2px, transparent 2px, transparent 14px),
+        radial-gradient(circle at 50% 0%, rgba(184, 134, 45, 0.16), transparent 65%);
+      border: 2px solid var(--accent);
+      box-shadow: inset 0 0 0 2px rgba(251, 246, 236, 0.12), 0 8px 20px rgba(24, 14, 8, 0.25);
+      border-radius: 12px; padding: 12px; overflow-x: auto;
+    }
+    #schema-svg { display: block; width: 100%; min-width: 720px; height: auto; }
+    @media (max-width: 640px) { #schema-svg { min-width: 640px; } }
+    .schema-line { fill: none; stroke: #d4b475; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .schema-line.adopted { stroke: #e89b3c; stroke-dasharray: 6 5; }
+    .schema-box { fill: #322014; stroke: #d4af5a; stroke-width: 1.9; rx: 10; ry: 10; }
+    .schema-box.anchor { fill: #573619; stroke: #f7d683; stroke-width: 2.6; }
+    .schema-box.adopted { fill: #3b2413; stroke: #e89b3c; stroke-dasharray: 5 4; }
+    .schema-name { fill: #fdf5e4; font-family: Georgia, "Times New Roman", serif; font-size: 14px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+    .schema-sub { fill: #dec28b; font-size: 10.5px; text-anchor: middle; }
+    .schema-fade { opacity: 0; animation: schemaPop 0.45s ease forwards; }
+    @keyframes schemaPop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Pohon Klasik Vintage */
     .vintage-frame {
-      background: radial-gradient(circle at center, #fbf6ea 0%, #f1e5cc 100%);
-      border: 4px solid var(--ink);
-      border-radius: 10px;
-      padding: 10px;
+      background: radial-gradient(circle at center, #fbf6ea 0%, #efe2c4 100%);
+      border: 4px solid var(--ink); border-radius: 10px; padding: 10px;
       box-shadow: inset 0 0 0 3px #fbf6ea, inset 0 0 0 5px var(--ink), 0 6px 20px rgba(0,0,0,0.12);
       overflow-x: auto;
     }
-    #classic-svg { display: block; width: 100%; min-width: 780px; height: auto; }
+    #classic-svg { display: block; width: 100%; min-width: 760px; height: auto; }
     .ink-draw { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
     .ink-animate { animation: drawInk 1.1s cubic-bezier(0.37, 0, 0.63, 1) forwards; }
     @keyframes drawInk { to { stroke-dashoffset: 0; } }
-    .oval-fade {
-      opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: popOval 0.65s ease forwards;
-    }
-    @keyframes popOval {
-      from { opacity: 0; transform: scale(0.75); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    .oval-fade { opacity: 0; transform-box: fill-box; transform-origin: center; animation: popOval 0.65s ease forwards; }
+    @keyframes popOval { from { opacity: 0; transform: scale(0.75); } to { opacity: 1; transform: scale(1); } }
     .classic-title { font-family: Georgia, 'Times New Roman', serif; fill: var(--ink); font-weight: 700; letter-spacing: 1.5px; text-anchor: middle; }
     .classic-name { font-family: Georgia, 'Times New Roman', serif; fill: var(--ink); font-weight: 700; font-size: 13px; text-anchor: middle; }
-    .classic-sub { font-family: Georgia, 'Times New Roman', serif; fill: #4b4338; font-size: 10.5px; text-anchor: middle; }
 
-    /* ===== VIEW 2: MODERN CARD TREE ===== */
+    /* Pohon Kartu */
     .tree-scroll { overflow-x: auto; padding: 8px 4px; }
     #tree-wrapper { position: relative; min-width: 100%; padding-bottom: 12px; }
     #tree-lines { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     #view-tree { position: relative; z-index: 1; }
-
     .generation-row { margin-bottom: 44px; }
     .gen-header { text-align: center; }
     .gen-label {
-      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted);
-      margin-bottom: 12px; letter-spacing: 0.6px; background: var(--bg);
-      display: inline-block; padding: 3px 10px; border-radius: 99px;
+      font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--primary);
+      margin-bottom: 12px; letter-spacing: 0.6px; background: #e6d8be; border: 1px solid var(--border);
+      display: inline-block; padding: 3px 12px; border-radius: 99px;
     }
     .nodes-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
-
-    .node {
-      border-radius: 12px; padding: 12px 14px; width: 245px;
-      border: 2px solid var(--border); background: #fff;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.06); transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .node:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.1); }
+    .node { border-radius: 12px; padding: 12px 14px; width: 255px; border: 2px solid var(--border); background: #fffdf8; box-shadow: 0 3px 8px rgba(42, 25, 15, 0.08); }
     .node.L { background: var(--male-bg); border-color: var(--male-border); }
     .node.P { background: var(--female-bg); border-color: var(--female-border); }
+    .node.anchor-card { outline: 3px solid var(--accent); }
     .node.adopted { border-style: dashed; }
-
-    .node-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
-    .badge { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(30,58,95,0.12); color: var(--primary); }
-    .badge.adopted { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
-
+    .node-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; flex-wrap: wrap; }
+    .badge { font-size: 0.69rem; font-weight: 700; padding: 2px 7px; border-radius: 99px; background: rgba(59,35,20,0.14); color: var(--primary); }
+    .badge.peprenah { background: var(--maroon); color: #fdf6e7; }
+    .badge.adopted { background: #fef3c7; color: #92400e; border: 1px solid #d97706; }
     .node-header { display: flex; align-items: center; gap: 10px; }
-    .avatar {
-      width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #fff;
-      background: #fff; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; color: var(--primary); flex-shrink: 0;
-    }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #fbf6ec; background: #fbf6ec; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); flex-shrink: 0; }
     .node .name { font-weight: 700; font-size: 0.94rem; line-height: 1.25; }
-    .node .meta { font-size: 0.77rem; color: #374151; margin-top: 2px; }
-    .node .rel { font-size: 0.75rem; color: var(--primary); margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(0,0,0,0.08); }
-    .spouse-chip { display: inline-block; background: rgba(255,255,255,0.75); border-radius: 6px; padding: 1px 6px; margin: 2px 2px 0 0; font-size: 0.72rem; }
+    .node .meta { font-size: 0.77rem; color: var(--muted); margin-top: 2px; }
+    .node .rel { font-size: 0.75rem; color: var(--primary); margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(59,35,20,0.14); }
+    .spouse-chip { display: inline-block; background: rgba(251,246,236,0.85); border-radius: 6px; padding: 1px 6px; margin: 2px 2px 0 0; font-size: 0.72rem; }
     .node .actions { margin-top: 8px; display: flex; gap: 6px; }
     .node .actions button { flex: 1; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
     .node.animate-in { opacity: 0; animation: fadeSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .connector-path { fill: none; stroke: #64748b; stroke-width: 2.2; stroke-linecap: round; opacity: 0.8; }
+    @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .connector-path { fill: none; stroke: #8b6a3e; stroke-width: 2.2; stroke-linecap: round; opacity: 0.85; }
     .connector-path.adopted-line { stroke: #d97706; stroke-dasharray: 6 5; }
     .connector-path.animate-line { animation: drawInk 0.7s ease forwards; }
 
+    /* Tabel */
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-    th { background: var(--bg); color: var(--primary); }
+    th { background: #e9dcc4; color: var(--primary); font-family: Georgia, "Times New Roman", serif; }
     .table-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; vertical-align: middle; margin-right: 6px; }
     .hidden { display: none; }
 
     @media print {
       body { background: #fff; padding: 0; }
-      header, .form-panel, .tabs, .legend, .actions { display: none !important; }
+      header, .peprenah-bar, .form-panel, .tabs, .legend, .actions, .admin-only { display: none !important; }
       .grid { grid-template-columns: 1fr; }
       .card { box-shadow: none; border: none; padding: 0; }
       .node.animate-in, .oval-fade, .schema-fade { opacity: 1 !important; animation: none !important; }
@@ -296,22 +276,34 @@
   <div class="container">
     <header>
       <div>
-        <h1>🌳 Silsilah Keluarga v5</h1>
-        <p>Skema Diagram Berpanah, Pohon Klasik Vintage, Pohon Kartu, Multi-Pasangan & Anak Angkat</p>
+        <h1>🌳 Silsilah Keluarga v8 — Batik Jawa, Peprenah &amp; Mode Admin</h1>
+        <p>Tamu dapat melihat &amp; membandingkan <em>peprenah</em>; hanya Admin yang dapat menambah, mengedit, atau mengimpor data</p>
       </div>
       <div class="toolbar">
-        <button class="btn-accent" onclick="replayAnimation()">▶ Putar Animasi</button>
-        <button class="btn-outline" onclick="exportData()">Ekspor JSON</button>
-        <label class="btn btn-outline" style="margin:0;">
+        <span class="admin-pill" id="admin-status-pill">Mode Tamu (Baca)</span>
+        <button type="button" class="btn-accent" id="btn-admin-toggle" onclick="openAdminModal()">Masuk Admin</button>
+        <button type="button" class="btn-outline admin-only" onclick="openChangePinModal()">Ganti PIN</button>
+        <button type="button" class="btn-outline admin-only" onclick="resetDemoData()">Reset Awal</button>
+        <button type="button" class="btn-outline" id="btn-logout-admin" style="display:none;" onclick="logoutAdmin()">Kunci Admin</button>
+        <button type="button" class="btn-accent" onclick="replayAnimation()">▶ Putar Animasi</button>
+        <button type="button" class="btn-outline" onclick="exportData()">Ekspor JSON</button>
+        <label class="btn btn-outline admin-only" style="margin:0;">
           Impor JSON
           <input type="file" accept=".json" onchange="importData(event)" style="display:none;" />
         </label>
-        <button class="btn-outline" onclick="window.print()">Cetak / PDF</button>
+        <button type="button" class="btn-outline" onclick="window.print()">Cetak / PDF</button>
       </div>
     </header>
 
+    <div class="peprenah-bar">
+      <label for="anchor-select">Bandingkan <em>Peprenah</em> dari:</label>
+      <select id="anchor-select" onchange="render(false)"></select>
+      <button type="button" class="btn-sm btn-outline admin-only" onclick="setAnchorFromSelected()">Edit Acuan</button>
+      <div class="peprenah-summary" id="peprenah-summary"></div>
+    </div>
+
     <div class="grid">
-      <div class="card form-panel">
+      <div class="card form-panel admin-only">
         <h2 id="form-title">Tambah Anggota Keluarga</h2>
         <form id="member-form" onsubmit="saveMember(event)">
           <input type="hidden" id="member-id" />
@@ -329,7 +321,7 @@
 
           <div class="form-group">
             <label>Nama Lengkap *</label>
-            <input type="text" id="name" required placeholder="Contoh: Ayah / Budi Santoso" />
+            <input type="text" id="name" required placeholder="Contoh: R. Ahmad Sudirman" />
           </div>
 
           <div class="form-group">
@@ -338,6 +330,11 @@
               <option value="L">Laki-laki</option>
               <option value="P">Perempuan</option>
             </select>
+          </div>
+
+          <div class="form-group">
+            <label>Urutan Kelahiran (Kangmas / Mbakyu / Adhi)</label>
+            <input type="number" id="birthOrder" min="1" placeholder="Contoh: 1, 2, 3" />
           </div>
 
           <div class="form-group">
@@ -352,22 +349,25 @@
 
           <div class="form-group">
             <label>Tahun Lahir / Status</label>
-            <input type="text" id="birth" placeholder="Contoh: 1965 (Hidup) / 1940–2010" />
+            <input type="text" id="birth" placeholder="Contoh: 1965 / 1940–2010" />
           </div>
 
           <div class="form-group">
             <label>Generasi ke- *</label>
             <select id="generation" required>
-              <option value="1">Generasi 1 (Kakek / Nenek)</option>
-              <option value="2">Generasi 2 (Ayah / Ibu)</option>
-              <option value="3" selected>Generasi 3 (Anak / Cucu)</option>
-              <option value="4">Generasi 4 (Cicit)</option>
-              <option value="5">Generasi 5</option>
+              <option value="1">Gen 1 — Mbah Buyut / Leluhur</option>
+              <option value="2">Gen 2 — Simbah / Eyang</option>
+              <option value="3" selected>Gen 3 — Bapak / Ibu</option>
+              <option value="4">Gen 4 — Anak / Diri</option>
+              <option value="5">Gen 5 — Putu (Cucu)</option>
+              <option value="6">Gen 6 — Buyut</option>
+              <option value="7">Gen 7 — Canggah</option>
+              <option value="8">Gen 8 — Wareng / Udheg-Udheg</option>
             </select>
           </div>
 
           <div class="form-group">
-            <label>Orang Tua Utama (Ayah / Ibu)</label>
+            <label>Orang Tua Utama (Bapak / Ibu)</label>
             <select id="parentId">
               <option value="">-- Tidak Ada / Akar Keluarga --</option>
             </select>
@@ -400,33 +400,41 @@
 
       <div class="card">
         <div class="tabs">
-          <button class="tab-btn active" id="tab-schema" onclick="switchView('schema')">Skema Diagram (Panah)</button>
-          <button class="tab-btn" id="tab-classic" onclick="switchView('classic')">Pohon Klasik (Animasi)</button>
-          <button class="tab-btn" id="tab-tree" onclick="switchView('tree')">Pohon Kartu</button>
-          <button class="tab-btn" id="tab-table" onclick="switchView('table')">Tabel Data</button>
-          <input type="text" class="search-box" id="search" placeholder="Cari nama / pasangan..." oninput="render(false)" />
+          <button type="button" class="tab-btn active" id="tab-schema" onclick="switchView('schema')">Skema Diagram (Panah)</button>
+          <button type="button" class="tab-btn" id="tab-javanese" onclick="switchView('javanese')">Urutan Jawa (7+ Turunan)</button>
+          <button type="button" class="tab-btn" id="tab-classic" onclick="switchView('classic')">Pohon Klasik (Animasi)</button>
+          <button type="button" class="tab-btn" id="tab-tree" onclick="switchView('tree')">Pohon Kartu</button>
+          <button type="button" class="tab-btn" id="tab-table" onclick="switchView('table')">Tabel &amp; Peprenah</button>
+          <input type="text" class="search-box" id="search" placeholder="Cari nama / peprenah..." oninput="render(false)" />
         </div>
 
         <div class="legend">
-          <span class="legend-item"><span class="line-solid"></span> Garis Kandung / Utama</span>
+          <span class="legend-item"><span class="line-solid"></span> Garis Kandung / Prada</span>
           <span class="legend-item"><span class="line-dashed"></span> Garis Anak Angkat / Tiri / Asuh</span>
         </div>
 
-        <!-- VIEW 0: DARK SCHEMA DIAGRAM -->
         <div id="view-schema">
           <div class="schema-frame">
             <svg id="schema-svg" viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
 
-        <!-- VIEW 1: CLASSIC VINTAGE ANIMATED TREE -->
+        <div id="view-javanese" class="hidden">
+          <div class="scroll-sheet">
+            <h3 class="scroll-title">Urutan Silsilah &amp; Peprenah Budaya Jawa</h3>
+            <p class="scroll-sub">Anak → Putu → Buyut → Canggah → Wareng → Udheg-Udheg → Gantung Siwur → Grepak Senthe (dan padanan Mbah ke atas)</p>
+            <div class="lineage-ladder" id="lineage-ladder"></div>
+            <h4 style="font-family:Georgia,serif;color:var(--primary);margin-bottom:10px;">Perbandingan Status Anggota terhadap Acuan</h4>
+            <div class="compare-grid" id="compare-grid"></div>
+          </div>
+        </div>
+
         <div id="view-classic" class="hidden">
           <div class="vintage-frame">
             <svg id="classic-svg" viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
         </div>
 
-        <!-- VIEW 2: MODERN CARD TREE -->
         <div class="tree-scroll hidden" id="tree-scroll-container">
           <div id="tree-wrapper">
             <svg id="tree-lines"></svg>
@@ -434,18 +442,17 @@
           </div>
         </div>
 
-        <!-- VIEW 3: TABLE -->
         <div id="view-table" class="hidden" style="overflow-x:auto;">
           <table>
             <thead>
               <tr>
                 <th>Gen</th>
                 <th>Nama Lengkap</th>
-                <th>Status</th>
+                <th>Peprenah (dari Acuan)</th>
+                <th>Status Garis</th>
                 <th>Orang Tua</th>
                 <th>Pasangan</th>
-                <th>Catatan</th>
-                <th class="actions">Aksi</th>
+                <th class="actions admin-only">Aksi</th>
               </tr>
             </thead>
             <tbody id="table-body"></tbody>
@@ -457,38 +464,215 @@
 
   <script>
     const STORAGE_KEY = 'silsilah_keluarga_data_v3';
+    const ADMIN_HASH_KEY = 'silsilah_admin_pin_hash_v1';
+    const ADMIN_LOCK_KEY = 'silsilah_admin_lock_until_v1';
+    const ADMIN_SESSION_KEY = 'silsilah_admin_session_v1';
+    const DEFAULT_ADMIN_PIN = '1945';
+
     let currentPhotoBase64 = '';
     let activeView = 'schema';
+
+    const JAVANESE_LINEAGE = [
+      { step: 0, down: 'Anak', up: 'Bapak / Ibu', desc: 'Turunan langsung generasi ke-1' },
+      { step: 1, down: 'Putu', up: 'Simbah / Eyang', desc: 'Cucu / leluhur generasi ke-2' },
+      { step: 2, down: 'Buyut', up: 'Mbah Buyut', desc: 'Cicit / generasi ke-3' },
+      { step: 3, down: 'Canggah', up: 'Mbah Canggah', desc: 'Generasi ke-4' },
+      { step: 4, down: 'Wareng', up: 'Mbah Wareng', desc: 'Generasi ke-5' },
+      { step: 5, down: 'Udheg-Udheg', up: 'Mbah Udheg-Udheg', desc: 'Generasi ke-6' },
+      { step: 6, down: 'Gantung Siwur', up: 'Mbah Gantung Siwur', desc: 'Generasi ke-7' },
+      { step: 7, down: 'Grepak Senthe', up: 'Mbah Grepak Senthe', desc: 'Generasi ke-8' }
+    ];
+
+    async function sha256Hex(text) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function ensureDefaultPinHash() {
+      if (!localStorage.getItem(ADMIN_HASH_KEY)) {
+        localStorage.setItem(ADMIN_HASH_KEY, await sha256Hex(DEFAULT_ADMIN_PIN));
+      }
+    }
+
+    function isAdmin() {
+      return sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+    }
+
+    function requireAdmin() {
+      if (!isAdmin()) {
+        alert('Akses ditolak. Hanya Admin yang dapat menambah, mengedit, atau menghapus data.');
+        openAdminModal();
+        return false;
+      }
+      return true;
+    }
+
+    function applyAdminUI() {
+      const active = isAdmin();
+      document.body.classList.toggle('is-admin', active);
+      document.getElementById('admin-status-pill').textContent = active ? 'Mode Admin (Aktif)' : 'Mode Tamu (Baca)';
+      document.getElementById('btn-admin-toggle').style.display = active ? 'none' : '';
+      document.getElementById('btn-logout-admin').style.display = active ? '' : 'none';
+    }
+
+    async function openAdminModal() {
+      await ensureDefaultPinHash();
+      const lockUntil = Number(localStorage.getItem(ADMIN_LOCK_KEY) || 0);
+      if (Date.now() < lockUntil) {
+        const sisa = Math.ceil((lockUntil - Date.now()) / 1000);
+        alert(`Terlalu banyak percobaan salah. Coba lagi dalam ${sisa} detik.`);
+        return;
+      }
+      const pin = prompt('Masukkan PIN Admin (bawaan awal: 1945, harap segera diganti):');
+      if (pin === null) return;
+      const hash = await sha256Hex(pin.trim());
+      if (hash === localStorage.getItem(ADMIN_HASH_KEY)) {
+        localStorage.removeItem(ADMIN_LOCK_KEY);
+        sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+        applyAdminUI();
+        render(false);
+      } else {
+        localStorage.setItem(ADMIN_LOCK_KEY, String(Date.now() + 30000));
+        alert('PIN salah. Akses Admin dikunci 30 detik.');
+      }
+    }
+
+    async function openChangePinModal() {
+      if (!requireAdmin()) return;
+      const nextPin = prompt('Masukkan PIN Admin baru (minimal 4 karakter):');
+      if (!nextPin || nextPin.trim().length < 4) {
+        alert('PIN dibatalkan atau kurang dari 4 karakter.');
+        return;
+      }
+      localStorage.setItem(ADMIN_HASH_KEY, await sha256Hex(nextPin.trim()));
+      alert('PIN Admin berhasil diperbarui di perangkat ini.');
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      resetForm();
+      applyAdminUI();
+      render(false);
+    }
 
     function loadInitialData() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) return JSON.parse(saved);
 
       return [
-        { id: '1', name: 'Kakek', gender: 'L', relationStatus: 'Kandung', birth: '1942', generation: 1, parentId: '', otherParentId: '', spouses: [{ name: 'Nenek', label: 'Istri' }], notes: 'Garis Ayah', photo: '' },
-        { id: '2', name: 'Nenek', gender: 'P', relationStatus: 'Kandung', birth: '1945', generation: 1, parentId: '', otherParentId: '', spouses: [{ name: 'Kakek', label: 'Suami' }], notes: 'Garis Ayah', photo: '' },
-        { id: '3', name: 'Kakek', gender: 'L', relationStatus: 'Kandung', birth: '1944', generation: 1, parentId: '', otherParentId: '', spouses: [{ name: 'Nenek', label: 'Istri' }], notes: 'Garis Ibu', photo: '' },
-        { id: '4', name: 'Nenek', gender: 'P', relationStatus: 'Kandung', birth: '1947', generation: 1, parentId: '', otherParentId: '', spouses: [{ name: 'Kakek', label: 'Suami' }], notes: 'Garis Ibu', photo: '' },
-        { id: '5', name: 'Ayah', gender: 'L', relationStatus: 'Kandung', birth: '1970', generation: 2, parentId: '1', otherParentId: '2', spouses: [{ name: 'Ibu', label: 'Istri' }], notes: '', photo: '' },
-        { id: '6', name: 'Ibu', gender: 'P', relationStatus: 'Kandung', birth: '1973', generation: 2, parentId: '3', otherParentId: '4', spouses: [{ name: 'Ayah', label: 'Suami' }], notes: '', photo: '' },
-        { id: '7', name: 'Kakak / Anak 1', gender: 'L', relationStatus: 'Kandung', birth: '1997', generation: 3, parentId: '5', otherParentId: '6', spouses: [], notes: '', photo: '' },
-        { id: '8', name: 'Kamu / Anak 2', gender: 'L', relationStatus: 'Kandung', birth: '2000', generation: 3, parentId: '5', otherParentId: '6', spouses: [], notes: '', photo: '' },
-        { id: '9', name: 'Adik / Anak 3', gender: 'P', relationStatus: 'Anak Angkat', birth: '2004', generation: 3, parentId: '5', otherParentId: '6', spouses: [], notes: '', photo: '' }
+        { id: '1', name: 'Eyang Kakung Darmo', gender: 'L', birthOrder: 1, relationStatus: 'Kandung', birth: '1942', generation: 2, parentId: '', otherParentId: '', spouses: [{ name: 'Eyang Putri Warsi', label: 'Istri' }], notes: 'Semarang', photo: '' },
+        { id: '2', name: 'Eyang Putri Warsi', gender: 'P', birthOrder: 1, relationStatus: 'Kandung', birth: '1945', generation: 2, parentId: '', otherParentId: '', spouses: [{ name: 'Eyang Kakung Darmo', label: 'Suami' }], notes: 'Semarang', photo: '' },
+        { id: '3', name: 'Bapak Hendro', gender: 'L', birthOrder: 1, relationStatus: 'Kandung', birth: '1970', generation: 3, parentId: '1', otherParentId: '2', spouses: [{ name: 'Ibu Ratna', label: 'Istri' }], notes: 'Kakak tertua', photo: '' },
+        { id: '4', name: 'Paklik Bambang', gender: 'L', birthOrder: 2, relationStatus: 'Kandung', birth: '1974', generation: 3, parentId: '1', otherParentId: '2', spouses: [{ name: 'Bulik Sari', label: 'Istri' }], notes: 'Adik Bapak', photo: '' },
+        { id: '5', name: 'Mas Bagas', gender: 'L', birthOrder: 1, relationStatus: 'Kandung', birth: '1997', generation: 4, parentId: '3', otherParentId: '', spouses: [], notes: 'Anak 1', photo: '' },
+        { id: '6', name: 'Kula / Nimas', gender: 'P', birthOrder: 2, relationStatus: 'Kandung', birth: '2000', generation: 4, parentId: '3', otherParentId: '', spouses: [], notes: 'Tokoh acuan', photo: '' },
+        { id: '7', name: 'Adhi Raka', gender: 'L', birthOrder: 1, relationStatus: 'Kandung', birth: '1999', generation: 4, parentId: '4', otherParentId: '', spouses: [], notes: 'Misanan', photo: '' },
+        { id: '8', name: 'Putu Alif', gender: 'L', birthOrder: 1, relationStatus: 'Kandung', birth: '2022', generation: 5, parentId: '5', otherParentId: '', spouses: [], notes: 'Putu', photo: '' }
       ];
     }
 
     let members = loadInitialData();
 
     function saveToStorage() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(members));
-      } catch {
-        alert('Penyimpanan browser penuh. Hapus beberapa foto besar atau ekspor JSON.');
-      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(members)); }
+      catch { alert('Penyimpanan browser penuh. Hapus foto besar atau ekspor JSON.'); }
+    }
+
+    function resetDemoData() {
+      if (!requireAdmin()) return;
+      if (!confirm('Kembalikan data ke contoh awal?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      members = loadInitialData();
+      saveToStorage();
+      render(true);
     }
 
     function getInitials(name) {
       return name.split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?';
+    }
+
+    function getAncestors(id, visited = new Set()) {
+      const map = new Map();
+      const queue = [{ id, dist: 0 }];
+      while (queue.length) {
+        const { id: curId, dist } = queue.shift();
+        if (visited.has(curId)) continue;
+        visited.add(curId);
+        const m = members.find(x => x.id === curId);
+        if (!m) continue;
+        [m.parentId, m.otherParentId].filter(Boolean).forEach(pid => {
+          if (!map.has(pid) || map.get(pid) > dist + 1) {
+            map.set(pid, dist + 1);
+            queue.push({ id: pid, dist: dist + 1 });
+          }
+        });
+      }
+      return map;
+    }
+
+    function getPeprenah(target, anchor) {
+      if (!anchor) return '-';
+      if (target.id === anchor.id) return 'Dhiri Piyambak (Acuan)';
+
+      const anchorSpouseNames = (anchor.spouses || []).map(s => s.name.toLowerCase());
+      const targetSpouseNames = (target.spouses || []).map(s => s.name.toLowerCase());
+      if (anchorSpouseNames.includes(target.name.toLowerCase()) || targetSpouseNames.includes(anchor.name.toLowerCase())) {
+        return target.gender === 'L' ? 'Garwa / Semah (Kakung)' : 'Garwa / Semah (Putri)';
+      }
+
+      const ancOfAnchor = getAncestors(anchor.id);
+      const ancOfTarget = getAncestors(target.id);
+
+      if (ancOfAnchor.has(target.id)) {
+        const d = ancOfAnchor.get(target.id);
+        if (d === 1) return target.gender === 'L' ? 'Bapak' : 'Ibu';
+        if (d === 2) return target.gender === 'L' ? 'Eyang Kakung' : 'Eyang Putri';
+        return JAVANESE_LINEAGE[Math.min(d - 1, JAVANESE_LINEAGE.length - 1)].up;
+      }
+
+      if (ancOfTarget.has(anchor.id)) {
+        const d = ancOfTarget.get(anchor.id);
+        if (d === 1) return 'Anak';
+        return JAVANESE_LINEAGE[Math.min(d - 1, JAVANESE_LINEAGE.length - 1)].down;
+      }
+
+      let best = null;
+      ancOfAnchor.forEach((da, aid) => {
+        if (ancOfTarget.has(aid)) {
+          const dt = ancOfTarget.get(aid);
+          const score = da + dt;
+          if (!best || score < best.score) best = { aid, da, dt, score };
+        }
+      });
+
+      if (best) {
+        const { da, dt } = best;
+        const suffix = (target.relationStatus && target.relationStatus !== 'Kandung') ? ` (${target.relationStatus})` : '';
+        if (da === 1 && dt === 1) {
+          const aOrder = Number(anchor.birthOrder) || 0;
+          const tOrder = Number(target.birthOrder) || 0;
+          if (tOrder && aOrder) {
+            if (tOrder < aOrder) return (target.gender === 'L' ? 'Kangmas' : 'Mbakyu') + suffix;
+            if (tOrder > aOrder) return 'Adhi' + suffix;
+          }
+          return (target.gender === 'L' ? 'Sedulur / Kangmas' : 'Sedulur / Mbakyu') + suffix;
+        }
+        if (da === 2 && dt === 1) {
+          const parentOrder = Number(members.find(x => x.id === anchor.parentId)?.birthOrder) || 0;
+          const tOrder = Number(target.birthOrder) || 0;
+          if (tOrder && parentOrder && tOrder < parentOrder) return (target.gender === 'L' ? 'Pakdhe' : 'Budhe') + suffix;
+          return (target.gender === 'L' ? 'Paklik' : 'Bulik') + suffix;
+        }
+        if (da === 1 && dt === 2) return 'Keponakan' + suffix;
+        if (da === 2 && dt === 2) return 'Sedulur Misanan' + suffix;
+        if (da === 3 && dt === 3) return 'Sedulur Mindhoan' + suffix;
+        if (dt > da) return `Turunan Jalur Samping (Gen +${dt - da})` + suffix;
+        return `Leluhur Jalur Samping (Gen -${da - dt})` + suffix;
+      }
+
+      const genDiff = target.generation - anchor.generation;
+      if (genDiff === 0) return 'Sajajar / Beda Trah';
+      return genDiff > 0 ? `Gen +${genDiff}` : `Gen ${genDiff}`;
     }
 
     function addSpouseRow(name = '', label = 'Istri') {
@@ -528,8 +712,7 @@
         const img = new Image();
         img.onload = () => {
           const canvas = document.createElement('canvas');
-          const size = 200;
-          canvas.width = size; canvas.height = size;
+          const size = 200; canvas.width = size; canvas.height = size;
           const ctx = canvas.getContext('2d');
           const minSide = Math.min(img.width, img.height);
           ctx.drawImage(img, (img.width - minSide) / 2, (img.height - minSide) / 2, minSide, minSide, 0, 0, size, size);
@@ -546,21 +729,12 @@
       wrap.innerHTML = dataUrl ? `<img src="${dataUrl}" class="photo-preview" alt="Preview" />` : '👤';
     }
 
-    function clearPhoto() {
-      currentPhotoBase64 = '';
-      document.getElementById('photo-input').value = '';
-      updatePhotoPreview('');
-    }
+    function clearPhoto() { currentPhotoBase64 = ''; document.getElementById('photo-input').value = ''; updatePhotoPreview(''); }
 
     function updateParentOptions(excludeId = '') {
-      const sorted = members
-        .filter(m => m.id !== excludeId)
-        .sort((a, b) => a.generation - b.generation || a.name.localeCompare(b.name));
-
-      const p1 = document.getElementById('parentId');
-      const p2 = document.getElementById('otherParentId');
+      const sorted = members.filter(m => m.id !== excludeId).sort((a, b) => a.generation - b.generation || a.name.localeCompare(b.name));
+      const p1 = document.getElementById('parentId'), p2 = document.getElementById('otherParentId');
       const prev1 = p1.value, prev2 = p2.value;
-
       p1.innerHTML = '<option value="">-- Tidak Ada / Akar Keluarga --</option>';
       p2.innerHTML = '<option value="">-- Tidak Ada --</option>';
       sorted.forEach(m => {
@@ -568,26 +742,40 @@
         p1.add(new Option(label, m.id));
         p2.add(new Option(label, m.id));
       });
-      p1.value = prev1;
-      p2.value = prev2;
+      p1.value = prev1; p2.value = prev2;
     }
 
-    function getMemberName(id) {
-      const m = members.find(item => item.id === id);
-      return m ? m.name : '';
+    function updateAnchorOptions() {
+      const sel = document.getElementById('anchor-select');
+      const prev = sel.value;
+      sel.innerHTML = '';
+      members.forEach(m => sel.add(new Option(`${m.name} (Gen ${m.generation})`, m.id)));
+      if (members.some(m => m.id === prev)) sel.value = prev;
+      else sel.value = members.find(m => m.id === '6')?.id || members[0]?.id || '';
     }
+
+    function setAnchorFromSelected() {
+      if (!requireAdmin()) return;
+      const id = document.getElementById('anchor-select').value;
+      if (id) editMember(id);
+    }
+
+    function getMemberName(id) { return members.find(item => item.id === id)?.name || ''; }
 
     function saveMember(e) {
       e.preventDefault();
+      if (!requireAdmin()) return;
       const id = document.getElementById('member-id').value;
       const parentId = document.getElementById('parentId').value;
       let otherParentId = document.getElementById('otherParentId').value;
       if (otherParentId === parentId) otherParentId = '';
+      const birthOrderVal = document.getElementById('birthOrder').value;
 
       const data = {
         id: id || Date.now().toString(),
         name: document.getElementById('name').value.trim(),
         gender: document.getElementById('gender').value,
+        birthOrder: birthOrderVal ? parseInt(birthOrderVal, 10) : '',
         relationStatus: document.getElementById('relationStatus').value,
         birth: document.getElementById('birth').value.trim(),
         generation: parseInt(document.getElementById('generation').value, 10),
@@ -597,25 +785,21 @@
         photo: currentPhotoBase64
       };
 
-      if (id) {
-        const idx = members.findIndex(m => m.id === id);
-        if (idx !== -1) members[idx] = data;
-      } else {
-        members.push(data);
-      }
+      if (id) { const idx = members.findIndex(m => m.id === id); if (idx !== -1) members[idx] = data; }
+      else members.push(data);
 
-      saveToStorage();
-      resetForm();
-      render(true);
+      saveToStorage(); resetForm(); render(true);
     }
 
     function editMember(id) {
+      if (!requireAdmin()) return;
       const m = members.find(item => item.id === id);
       if (!m) return;
       document.getElementById('form-title').textContent = 'Edit Anggota Keluarga';
       document.getElementById('member-id').value = m.id;
       document.getElementById('name').value = m.name;
       document.getElementById('gender').value = m.gender;
+      document.getElementById('birthOrder').value = m.birthOrder || '';
       document.getElementById('relationStatus').value = m.relationStatus || 'Kandung';
       document.getElementById('birth').value = m.birth || '';
       document.getElementById('generation').value = m.generation;
@@ -630,16 +814,14 @@
     }
 
     function deleteMember(id) {
+      if (!requireAdmin()) return;
       if (!confirm('Hapus anggota keluarga ini?')) return;
-      members = members
-        .filter(m => m.id !== id)
-        .map(m => ({
-          ...m,
-          parentId: m.parentId === id ? '' : m.parentId,
-          otherParentId: m.otherParentId === id ? '' : m.otherParentId
-        }));
-      saveToStorage();
-      render(false);
+      members = members.filter(m => m.id !== id).map(m => ({
+        ...m,
+        parentId: m.parentId === id ? '' : m.parentId,
+        otherParentId: m.otherParentId === id ? '' : m.otherParentId
+      }));
+      saveToStorage(); render(false);
     }
 
     function resetForm() {
@@ -647,220 +829,181 @@
       document.getElementById('member-form').reset();
       document.getElementById('member-id').value = '';
       document.getElementById('relationStatus').value = 'Kandung';
-      setSpouseRows([]);
-      clearPhoto();
-      updateParentOptions();
+      setSpouseRows([]); clearPhoto(); updateParentOptions();
     }
 
     function switchView(view) {
       activeView = view;
-      document.getElementById('tab-schema').classList.toggle('active', view === 'schema');
-      document.getElementById('tab-classic').classList.toggle('active', view === 'classic');
-      document.getElementById('tab-tree').classList.toggle('active', view === 'tree');
-      document.getElementById('tab-table').classList.toggle('active', view === 'table');
-
+      ['schema', 'javanese', 'classic', 'tree', 'table'].forEach(v => {
+        document.getElementById(`tab-${v}`)?.classList.toggle('active', v === view);
+      });
       document.getElementById('view-schema').classList.toggle('hidden', view !== 'schema');
+      document.getElementById('view-javanese').classList.toggle('hidden', view !== 'javanese');
       document.getElementById('view-classic').classList.toggle('hidden', view !== 'classic');
       document.getElementById('tree-scroll-container').classList.toggle('hidden', view !== 'tree');
       document.getElementById('view-table').classList.toggle('hidden', view !== 'table');
-
       if (view === 'schema') renderSchemaDiagram(true);
       if (view === 'classic') renderClassicTree(true);
       if (view === 'tree') setTimeout(() => drawConnections(false), 50);
     }
 
-    function replayAnimation() {
-      render(true);
+    function replayAnimation() { render(true); }
+    function svgEl(tag, attrs = {}) { const el = document.createElementNS('http://www.w3.org/2000/svg', tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); return el; }
+
+    function renderJavaneseSheet(filtered, anchor) {
+      const ladder = document.getElementById('lineage-ladder');
+      ladder.innerHTML = '';
+      JAVANESE_LINEAGE.forEach(item => {
+        const genNum = item.step + 1;
+        const names = filtered.filter(m => m.generation === genNum).map(m => m.name);
+        const div = document.createElement('div');
+        div.className = 'ladder-pill' + (anchor && anchor.generation === genNum ? ' active-gen' : '');
+        div.innerHTML = `
+          <div class="ladder-top">
+            <span class="ladder-term">${item.down}</span>
+            <span class="ladder-gen">Gen ${genNum}</span>
+          </div>
+          <div class="ladder-desc">Ke atas: <strong>${item.up}</strong> • ${item.desc}</div>
+          <div class="ladder-members">${names.length ? names.join(', ') : 'Belum ada data di generasi ini'}</div>
+        `;
+        ladder.appendChild(div);
+      });
+
+      const grid = document.getElementById('compare-grid');
+      grid.innerHTML = '';
+      filtered.forEach(m => {
+        const p = getPeprenah(m, anchor);
+        const card = document.createElement('div');
+        card.className = 'compare-card' + (anchor && m.id === anchor.id ? ' is-anchor' : '');
+        card.innerHTML = `
+          <div class="compare-head">
+            <div class="compare-name">${m.name}</div>
+            <span class="compare-tag">${p}</span>
+          </div>
+          <div class="compare-meta">Gen ${m.generation} • ${m.relationStatus || 'Kandung'}${m.birthOrder ? ' • Anak ke-' + m.birthOrder : ''}</div>
+          <div class="compare-meta">${m.notes || ''}</div>
+        `;
+        if (isAdmin()) {
+          card.style.cursor = 'pointer';
+          card.onclick = () => editMember(m.id);
+        }
+        grid.appendChild(card);
+      });
     }
 
-    function svgEl(tag, attrs = {}) {
-      const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
-      Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v));
-      return el;
-    }
-
-    /* ===== VIEW 0: SCHEMA DIAGRAM (IMAGE 2 STYLE) ===== */
     function renderSchemaDiagram(animate = false) {
       const svg = document.getElementById('schema-svg');
       svg.innerHTML = '';
-
       const defs = svgEl('defs');
       const makeMarker = (id, color) => {
-        const marker = svgEl('marker', {
-          id, viewBox: '0 0 10 10', refX: '8', refY: '5',
-          markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse'
-        });
+        const marker = svgEl('marker', { id, viewBox: '0 0 10 10', refX: '8', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' });
         marker.appendChild(svgEl('path', { d: 'M 0 1.5 L 9 5 L 0 8.5 z', fill: color }));
         defs.appendChild(marker);
       };
-      makeMarker('arrow-gray', '#8c929d');
-      makeMarker('arrow-amber', '#e59a2d');
+      makeMarker('arrow-gray', '#d4b475');
+      makeMarker('arrow-amber', '#e89b3c');
       svg.appendChild(defs);
 
       const q = document.getElementById('search').value.toLowerCase();
+      const anchor = members.find(m => m.id === document.getElementById('anchor-select').value) || members[0];
       const filtered = members.filter(m => {
+        const p = getPeprenah(m, anchor).toLowerCase();
         const sText = (m.spouses || []).map(s => s.name).join(' ').toLowerCase();
-        return m.name.toLowerCase().includes(q) || sText.includes(q) || (m.notes || '').toLowerCase().includes(q);
+        return m.name.toLowerCase().includes(q) || p.includes(q) || sText.includes(q);
       });
 
       const gens = [...new Set(filtered.map(m => m.generation))].sort((a, b) => a - b);
-      const yStart = 70;
-      const yGap = 155;
-      const boxW = 190;
-      const boxH = 54;
-      const posMap = {};
+      const yStart = 68, yGap = 148, boxW = 196, boxH = 58, posMap = {};
 
       gens.forEach((gen, gIdx) => {
         const list = filtered.filter(m => m.generation === gen);
         const y = yStart + gIdx * yGap;
-        const totalSpan = Math.min(900, Math.max(260, list.length * 225));
+        const totalSpan = Math.min(920, Math.max(260, list.length * 225));
         const step = list.length === 1 ? 0 : totalSpan / (list.length - 1);
         const startX = list.length === 1 ? 500 : 500 - totalSpan / 2;
-
-        list.forEach((m, i) => {
-          const cx = startX + i * step;
-          posMap[m.id] = { x: cx, y, w: boxW, h: boxH, member: m };
-        });
+        list.forEach((m, i) => { posMap[m.id] = { x: startX + i * step, y, w: boxW, h: boxH, member: m }; });
       });
 
-      // Draw marriage horizontal connectors between pairs on same generation
       const drawnPairs = new Set();
       Object.values(posMap).forEach(item => {
         const m = item.member;
-        const pairKey = [m.parentId, m.otherParentId].filter(Boolean).sort().join('|');
-        if (pairKey && !drawnPairs.has(pairKey)) {
-          const [aId, bId] = pairKey.split('|');
+        const key = [m.parentId, m.otherParentId].filter(Boolean).sort().join('|');
+        if (key && !drawnPairs.has(key)) {
+          const [aId, bId] = key.split('|');
           if (posMap[aId] && posMap[bId]) {
-            drawnPairs.add(pairKey);
+            drawnPairs.add(key);
             const a = posMap[aId], b = posMap[bId];
             if (Math.abs(a.y - b.y) < 10) {
-              const left = a.x < b.x ? a : b;
-              const right = a.x < b.x ? b : a;
-              svg.appendChild(svgEl('line', {
-                x1: left.x + left.w / 2, y1: left.y,
-                x2: right.x - right.w / 2, y2: right.y,
-                class: 'schema-line'
-              }));
+              const left = a.x < b.x ? a : b, right = a.x < b.x ? b : a;
+              svg.appendChild(svgEl('line', { x1: left.x + left.w / 2, y1: left.y, x2: right.x - right.w / 2, y2: right.y, class: 'schema-line' }));
             }
           }
         }
       });
 
-      // Group children by parent pair to build clean bracket lines + arrows (like Image 2)
       const groups = {};
       Object.values(posMap).forEach(child => {
-        const p1 = child.member.parentId || '';
-        const p2 = child.member.otherParentId || '';
+        const p1 = child.member.parentId || '', p2 = child.member.otherParentId || '';
         if (!p1 && !p2) return;
         const key = `${p1}|${p2}`;
         if (!groups[key]) groups[key] = { p1, p2, children: [] };
         groups[key].children.push(child);
       });
 
-      let lineIdx = 0;
       Object.values(groups).forEach(grp => {
-        const parentA = posMap[grp.p1];
-        const parentB = posMap[grp.p2];
-        if (!parentA && !parentB) return;
-
+        const parentA = posMap[grp.p1], parentB = posMap[grp.p2];
         const parents = [parentA, parentB].filter(Boolean);
+        if (!parents.length) return;
         const anchorX = parents.length === 2 ? (parentA.x + parentB.x) / 2 : parentA.x;
         const parentBottom = Math.max(...parents.map(p => p.y + p.h / 2));
-
-        // Bracket legs from parents down to bracket bar
-        const bracketY = parentBottom + 36;
-        parents.forEach(p => {
-          svg.appendChild(svgEl('line', {
-            x1: p.x, y1: p.y + p.h / 2,
-            x2: p.x, y2: bracketY,
-            class: 'schema-line'
-          }));
-        });
-
-        const childXs = grp.children.map(c => c.x);
-        const minX = Math.min(anchorX, ...childXs);
-        const maxX = Math.max(anchorX, ...childXs);
-
-        svg.appendChild(svgEl('line', {
-          x1: minX, y1: bracketY,
-          x2: maxX, y2: bracketY,
-          class: 'schema-line'
-        }));
-
-        // Center stem down to children row
-        const stemEndY = bracketY + 28;
-        svg.appendChild(svgEl('line', {
-          x1: anchorX, y1: bracketY,
-          x2: anchorX, y2: stemEndY,
-          class: 'schema-line'
-        }));
-
+        const bracketY = parentBottom + 32;
+        parents.forEach(p => svg.appendChild(svgEl('line', { x1: p.x, y1: p.y + p.h / 2, x2: p.x, y2: bracketY, class: 'schema-line' })));
+        const minX = Math.min(anchorX, ...grp.children.map(c => c.x));
+        const maxX = Math.max(anchorX, ...grp.children.map(c => c.x));
+        svg.appendChild(svgEl('line', { x1: minX, y1: bracketY, x2: maxX, y2: bracketY, class: 'schema-line' }));
+        const stemEndY = bracketY + 24;
+        svg.appendChild(svgEl('line', { x1: anchorX, y1: bracketY, x2: anchorX, y2: stemEndY, class: 'schema-line' }));
         grp.children.forEach(ch => {
           const isAdopted = ch.member.relationStatus && ch.member.relationStatus !== 'Kandung';
-          const d = `M ${ch.x} ${stemEndY} L ${ch.x} ${ch.y - ch.h / 2 - 4}`;
-          const path = svgEl('path', {
-            d,
+          svg.appendChild(svgEl('path', {
+            d: `M ${ch.x} ${stemEndY} L ${ch.x} ${ch.y - ch.h / 2 - 4}`,
             class: 'schema-line' + (isAdopted ? ' adopted' : ''),
             'marker-end': isAdopted ? 'url(#arrow-amber)' : 'url(#arrow-gray)'
-          });
-          svg.appendChild(path);
-          lineIdx++;
+          }));
         });
       });
 
-      // Draw boxes
       Object.values(posMap).forEach((item, idx) => {
         const m = item.member;
         const isAdopted = m.relationStatus && m.relationStatus !== 'Kandung';
+        const isAnchor = anchor && m.id === anchor.id;
         const g = svgEl('g', {
           class: animate ? 'schema-fade' : '',
-          style: animate ? `animation-delay:${idx * 0.06}s; cursor:pointer;` : 'cursor:pointer;'
+          style: animate ? `animation-delay:${idx * 0.05}s; cursor:${isAdmin() ? 'pointer' : 'default'};` : `cursor:${isAdmin() ? 'pointer' : 'default'};`
         });
-        g.addEventListener('click', () => editMember(m.id));
-
+        if (isAdmin()) g.addEventListener('click', () => editMember(m.id));
         g.appendChild(svgEl('rect', {
-          x: item.x - item.w / 2,
-          y: item.y - item.h / 2,
-          width: item.w,
-          height: item.h,
-          class: 'schema-box' + (isAdopted ? ' adopted' : '')
+          x: item.x - item.w / 2, y: item.y - item.h / 2, width: item.w, height: item.h,
+          class: 'schema-box' + (isAnchor ? ' anchor' : '') + (isAdopted ? ' adopted' : '')
         }));
-
-        const label = m.name.length > 18 ? m.name.slice(0, 17) + '…' : m.name;
-        const nameTxt = svgEl('text', { x: item.x, y: item.y - (isAdopted || m.birth ? 5 : 0), class: 'schema-name' });
+        const label = m.name.length > 19 ? m.name.slice(0, 18) + '…' : m.name;
+        const nameTxt = svgEl('text', { x: item.x, y: item.y - 8, class: 'schema-name' });
         nameTxt.textContent = label;
         g.appendChild(nameTxt);
-
-        const sub = isAdopted ? m.relationStatus : (m.birth || '');
-        if (sub) {
-          const subTxt = svgEl('text', { x: item.x, y: item.y + 15, class: 'schema-sub' });
-          subTxt.textContent = sub;
-          g.appendChild(subTxt);
-        }
-
+        const subTxt = svgEl('text', { x: item.x, y: item.y + 15, class: 'schema-sub' });
+        subTxt.textContent = getPeprenah(m, anchor);
+        g.appendChild(subTxt);
         svg.appendChild(g);
       });
 
-      const neededHeight = Math.max(460, yStart + gens.length * yGap + 40);
-      svg.setAttribute('viewBox', `0 0 1000 ${neededHeight}`);
+      svg.setAttribute('viewBox', `0 0 1000 ${Math.max(460, yStart + gens.length * yGap + 40)}`);
     }
 
-    /* ===== VIEW 1: CLASSIC VINTAGE SVG TREE ===== */
     function addAnimatedPath(parent, d, strokeWidth, delay, animate, dashed = false) {
-      const p = svgEl('path', {
-        d,
-        class: 'ink-draw' + (animate ? ' ink-animate' : ''),
-        'stroke-width': strokeWidth,
-        ...(dashed ? { 'stroke-dasharray': '7 6', stroke: '#b45309' } : {})
-      });
+      const p = svgEl('path', { d, class: 'ink-draw' + (animate ? ' ink-animate' : ''), 'stroke-width': strokeWidth, ...(dashed ? { 'stroke-dasharray': '7 6', stroke: '#b45309' } : {}) });
       parent.appendChild(p);
       if (animate) {
-        try {
-          const len = p.getTotalLength();
-          p.style.strokeDasharray = dashed ? '7 6' : `${len}`;
-          p.style.strokeDashoffset = `${len}`;
-          p.style.animationDelay = `${delay}s`;
-        } catch {}
+        try { const len = p.getTotalLength(); p.style.strokeDasharray = dashed ? '7 6' : `${len}`; p.style.strokeDashoffset = `${len}`; p.style.animationDelay = `${delay}s`; } catch {}
       }
       return p;
     }
@@ -868,127 +1011,57 @@
     function renderClassicTree(animate = false) {
       const svg = document.getElementById('classic-svg');
       svg.innerHTML = '';
-      const defs = svgEl('defs');
-      svg.appendChild(defs);
+      const defs = svgEl('defs'); svg.appendChild(defs);
+      const anchor = members.find(m => m.id === document.getElementById('anchor-select').value) || members[0];
+      const trunkGroup = svgEl('g'); svg.appendChild(trunkGroup);
+      ['M 500 590 C 500 500, 498 440, 500 350', 'M 488 590 C 488 510, 470 460, 410 420', 'M 512 590 C 512 510, 530 460, 590 420']
+        .forEach((d, i) => addAnimatedPath(trunkGroup, d, 6, i * 0.08, animate));
 
-      const q = document.getElementById('search').value.toLowerCase();
-      const filtered = members.filter(m => {
-        const sText = (m.spouses || []).map(s => s.name).join(' ').toLowerCase();
-        return m.name.toLowerCase().includes(q) || sText.includes(q) || (m.notes || '').toLowerCase().includes(q);
-      });
-
-      const byGen = {
-        1: filtered.filter(m => m.generation === 1),
-        2: filtered.filter(m => m.generation === 2),
-        3: filtered.filter(m => m.generation >= 3)
-      };
-
-      const trunkGroup = svgEl('g');
-      svg.appendChild(trunkGroup);
-      [
-        'M 500 590 C 500 500, 498 440, 500 350',
-        'M 488 590 C 488 510, 470 460, 410 420',
-        'M 512 590 C 512 510, 530 460, 590 420',
-        'M 492 590 C 450 610, 410 620, 320 625',
-        'M 508 590 C 550 610, 590 620, 680 625',
-        'M 492 495 C 430 470, 300 470, 210 385',
-        'M 508 495 C 570 470, 700 470, 790 385'
-      ].forEach((d, i) => addAnimatedPath(trunkGroup, d, i < 3 ? 7 : 3, i * 0.06, animate));
-
-      const genY = { 1: 430, 2: 270, 3: 115 };
-      const genTitleY = { 1: 525, 2: 358, 3: 204 };
-      const genTitles = { 1: 'GRANDPARENTS', 2: 'PARENTS', 3: 'CHILDREN & DESCENDANTS' };
+      const gens = [...new Set(members.map(m => m.generation))].sort((a, b) => a - b).slice(0, 3);
+      const yPos = [430, 270, 115];
       const posMap = {};
-
-      [1, 2, 3].forEach(g => {
-        const list = byGen[g];
-        if (!list.length) return;
-        const maxWidth = g === 1 ? 680 : g === 2 ? 520 : 760;
-        const step = list.length === 1 ? 0 : maxWidth / (list.length - 1);
-        const startX = list.length === 1 ? 500 : 500 - maxWidth / 2;
-
-        list.forEach((m, idx) => {
-          posMap[m.id] = { x: startX + idx * step, y: genY[g], member: m };
-        });
-
-        const t = svgEl('text', { x: 500, y: genTitleY[g], class: 'classic-title', 'font-size': g === 1 ? '14' : '13' });
-        t.textContent = genTitles[g];
-        svg.appendChild(t);
-      });
-
-      const branchGroup = svgEl('g');
-      svg.appendChild(branchGroup);
-
-      Object.values(posMap).forEach(({ x, y, member }, idx) => {
-        const isAdopted = member.relationStatus && member.relationStatus !== 'Kandung';
-        const parentIds = [member.parentId, member.otherParentId].filter(pid => posMap[pid]);
-        if (parentIds.length) {
-          parentIds.forEach(pid => {
-            const p = posMap[pid];
-            const midY = (p.y + y) / 2;
-            addAnimatedPath(branchGroup, `M ${p.x} ${p.y - 44} C ${p.x} ${midY}, ${x} ${midY}, ${x} ${y + 44}`, 2.4, 0.35 + idx * 0.08, animate, isAdopted);
-          });
-        } else {
-          addAnimatedPath(branchGroup, `M 500 500 C 500 ${y + 90}, ${x} ${y + 95}, ${x} ${y + 44}`, 2.2, 0.25 + idx * 0.07, animate, isAdopted);
-        }
+      gens.forEach((g, gi) => {
+        const list = members.filter(m => m.generation === g);
+        const span = Math.min(760, Math.max(220, list.length * 180));
+        const step = list.length === 1 ? 0 : span / (list.length - 1);
+        const startX = list.length === 1 ? 500 : 500 - span / 2;
+        list.forEach((m, i) => { posMap[m.id] = { x: startX + i * step, y: yPos[gi] || 115, member: m }; });
       });
 
       Object.values(posMap).forEach(({ x, y, member }, idx) => {
         const g = svgEl('g', {
           class: animate ? 'oval-fade' : '',
-          style: animate ? `animation-delay:${0.45 + idx * 0.09}s; cursor:pointer;` : 'cursor:pointer;'
+          style: animate ? `animation-delay:${0.3 + idx * 0.08}s; cursor:${isAdmin() ? 'pointer' : 'default'};` : `cursor:${isAdmin() ? 'pointer' : 'default'};`
         });
-        g.addEventListener('click', () => editMember(member.id));
-
-        const clipId = `clip-oval-${member.id}`;
-        const clip = svgEl('clipPath', { id: clipId });
-        clip.appendChild(svgEl('ellipse', { cx: x, cy: y, rx: 32, ry: 40 }));
-        defs.appendChild(clip);
-
-        g.appendChild(svgEl('ellipse', {
-          cx: x, cy: y, rx: 38, ry: 46, fill: '#fbf6ea',
-          stroke: member.relationStatus !== 'Kandung' ? '#b45309' : '#1f1b16',
-          'stroke-width': 3,
-          ...(member.relationStatus !== 'Kandung' ? { 'stroke-dasharray': '5 4' } : {})
-        }));
-        g.appendChild(svgEl('ellipse', { cx: x, cy: y, rx: 33, ry: 41, fill: '#efe4cc', stroke: '#1f1b16', 'stroke-width': 1.2 }));
-
-        if (member.photo) {
-          g.appendChild(svgEl('image', {
-            href: member.photo, x: x - 34, y: y - 42, width: 68, height: 84,
-            preserveAspectRatio: 'xMidYMid slice', 'clip-path': `url(#${clipId})`
-          }));
-        } else {
-          const init = svgEl('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-family': 'Georgia, serif', 'font-size': 20, 'font-weight': 700, fill: '#1f1b16' });
-          init.textContent = getInitials(member.name);
-          g.appendChild(init);
-        }
-
+        if (isAdmin()) g.addEventListener('click', () => editMember(member.id));
+        g.appendChild(svgEl('ellipse', { cx: x, cy: y, rx: 38, ry: 46, fill: '#fbf6ea', stroke: '#24150c', 'stroke-width': 3 }));
+        const init = svgEl('text', { x, y: y + 7, 'text-anchor': 'middle', 'font-family': 'Georgia, serif', 'font-size': 18, 'font-weight': 700, fill: '#24150c' });
+        init.textContent = getInitials(member.name); g.appendChild(init);
         const nameTxt = svgEl('text', { x, y: y + 60, class: 'classic-name' });
-        nameTxt.textContent = member.name.length > 20 ? member.name.slice(0, 19) + '…' : member.name;
-        g.appendChild(nameTxt);
-        svg.appendChild(g);
+        nameTxt.textContent = `${member.name.slice(0, 16)} (${getPeprenah(member, anchor).split(' ')[0]})`;
+        g.appendChild(nameTxt); svg.appendChild(g);
       });
 
       const headerTxt = svgEl('text', { x: 500, y: 34, class: 'classic-title', 'font-size': 20 });
-      headerTxt.textContent = 'SILSILAH KELUARGA';
-      svg.appendChild(headerTxt);
+      headerTxt.textContent = 'SILSILAH KELUARGA KLASIK'; svg.appendChild(headerTxt);
     }
 
-    /* ===== VIEW 2 & 3: CARD TREE & TABLE ===== */
     function render(animate = false) {
+      updateAnchorOptions();
+      const anchor = members.find(m => m.id === document.getElementById('anchor-select').value) || members[0];
+      document.getElementById('peprenah-summary').textContent = anchor
+        ? `Acuan aktif: ${anchor.name} (Gen ${anchor.generation}) • ${isAdmin() ? 'Admin' : 'Tamu'}`
+        : 'Belum ada data anggota';
+
       const q = document.getElementById('search').value.toLowerCase();
       const filtered = members.filter(m => {
-        const spouseText = (m.spouses || []).map(s => `${s.name} ${s.label}`).join(' ').toLowerCase();
-        return (
-          m.name.toLowerCase().includes(q) ||
-          spouseText.includes(q) ||
-          (m.notes && m.notes.toLowerCase().includes(q)) ||
-          (m.relationStatus && m.relationStatus.toLowerCase().includes(q))
-        );
+        const p = getPeprenah(m, anchor).toLowerCase();
+        const sText = (m.spouses || []).map(s => `${s.name} ${s.label}`).join(' ').toLowerCase();
+        return m.name.toLowerCase().includes(q) || p.includes(q) || sText.includes(q) || (m.notes || '').toLowerCase().includes(q);
       });
 
       renderSchemaDiagram(animate);
+      renderJavaneseSheet(filtered, anchor);
       renderClassicTree(animate);
 
       const treeEl = document.getElementById('view-tree');
@@ -996,51 +1069,49 @@
       const gens = [...new Set(filtered.map(m => m.generation))].sort((a, b) => a - b);
 
       if (!gens.length) {
-        treeEl.innerHTML = '<p style="color:#6b7280;text-align:center;padding:24px;">Belum ada data yang sesuai.</p>';
+        treeEl.innerHTML = '<p style="color:#6f5643;text-align:center;padding:24px;">Belum ada data yang sesuai.</p>';
         document.getElementById('tree-lines').innerHTML = '';
       } else {
         gens.forEach((gen, gIdx) => {
           const row = document.createElement('div');
           row.className = 'generation-row';
-          row.innerHTML = `<div class="gen-header"><div class="gen-label">Generasi ke-${gen}</div></div><div class="nodes-wrap"></div>`;
+          const lineageInfo = JAVANESE_LINEAGE[gen - 1]?.down || `Gen ${gen}`;
+          row.innerHTML = `<div class="gen-header"><div class="gen-label">Gen ${gen} • ${lineageInfo}</div></div><div class="nodes-wrap"></div>`;
           const wrap = row.querySelector('.nodes-wrap');
 
           filtered.filter(m => m.generation === gen).forEach((m, nIdx) => {
             const isNonBio = m.relationStatus && m.relationStatus !== 'Kandung';
+            const isAnchor = anchor && m.id === anchor.id;
             const node = document.createElement('div');
-            node.className = `node ${m.gender}` + (isNonBio ? ' adopted' : '') + (animate ? ' animate-in' : '');
+            node.className = `node ${m.gender}` + (isNonBio ? ' adopted' : '') + (isAnchor ? ' anchor-card' : '') + (animate ? ' animate-in' : '');
             node.dataset.id = m.id;
-            if (animate) node.style.animationDelay = `${(gIdx * 0.25) + (nIdx * 0.08)}s`;
+            if (animate) node.style.animationDelay = `${(gIdx * 0.2) + (nIdx * 0.06)}s`;
 
-            const avatarHtml = m.photo
-              ? `<img src="${m.photo}" class="avatar" alt="${m.name}" />`
-              : `<div class="avatar">${getInitials(m.name)}</div>`;
-
+            const avatarHtml = m.photo ? `<img src="${m.photo}" class="avatar" alt="${m.name}" />` : `<div class="avatar">${getInitials(m.name)}</div>`;
             const spousesHtml = (m.spouses && m.spouses.length)
               ? m.spouses.map(s => `<span class="spouse-chip">${s.label}: <strong>${s.name}</strong></span>`).join('')
-              : '<span style="color:#6b7280;">-</span>';
-
+              : '<span style="color:#6f5643;">-</span>';
             const parentText = [getMemberName(m.parentId), getMemberName(m.otherParentId)].filter(Boolean).join(' & ') || '-';
 
             node.innerHTML = `
               <div class="node-top">
+                <span class="badge peprenah">${getPeprenah(m, anchor)}</span>
                 <span class="badge ${isNonBio ? 'adopted' : ''}">${m.relationStatus || 'Kandung'}</span>
-                <span style="font-size:0.72rem;color:#4b5563;">${m.gender === 'L' ? '♂ L' : '♀ P'}</span>
               </div>
               <div class="node-header">
                 ${avatarHtml}
                 <div>
                   <div class="name">${m.name}</div>
-                  <div class="meta">${m.birth || 'Tahun -'}${m.notes ? ' • ' + m.notes : ''}</div>
+                  <div class="meta">${m.birth || 'Tahun -'}${m.birthOrder ? ' • Anak ke-' + m.birthOrder : ''}</div>
                 </div>
               </div>
               <div class="rel">
                 <div>Orang tua: <strong>${parentText}</strong></div>
                 <div style="margin-top:3px;">Pasangan: ${spousesHtml}</div>
               </div>
-              <div class="actions">
-                <button class="btn-outline btn-sm" onclick="editMember('${m.id}')">Edit</button>
-                <button class="btn-danger btn-sm" onclick="deleteMember('${m.id}')">Hapus</button>
+              <div class="actions admin-only">
+                <button type="button" class="btn-outline btn-sm" onclick="editMember('${m.id}')">Edit</button>
+                <button type="button" class="btn-danger btn-sm" onclick="deleteMember('${m.id}')">Hapus</button>
               </div>
             `;
             wrap.appendChild(node);
@@ -1059,13 +1130,13 @@
         tr.innerHTML = `
           <td>Gen ${m.generation}</td>
           <td>${thumb}<strong>${m.name}</strong></td>
+          <td><strong>${getPeprenah(m, anchor)}</strong></td>
           <td>${m.relationStatus || 'Kandung'}</td>
           <td>${pText}</td>
           <td>${sText}</td>
-          <td>${m.birth || ''} ${m.notes ? '(' + m.notes + ')' : ''}</td>
-          <td class="actions">
-            <button class="btn-outline btn-sm" onclick="editMember('${m.id}')">Edit</button>
-            <button class="btn-danger btn-sm" onclick="deleteMember('${m.id}')">Hapus</button>
+          <td class="actions admin-only">
+            <button type="button" class="btn-outline btn-sm" onclick="editMember('${m.id}')">Edit</button>
+            <button type="button" class="btn-danger btn-sm" onclick="deleteMember('${m.id}')">Hapus</button>
           </td>
         `;
         tbody.appendChild(tr);
@@ -1079,39 +1150,28 @@
       const svg = document.getElementById('tree-lines');
       const wrapper = document.getElementById('tree-wrapper');
       if (!svg || !wrapper) return;
-
       svg.innerHTML = '';
       const wrapRect = wrapper.getBoundingClientRect();
-      svg.setAttribute('width', wrapper.scrollWidth);
-      svg.setAttribute('height', wrapper.scrollHeight);
+      svg.setAttribute('width', wrapper.scrollWidth); svg.setAttribute('height', wrapper.scrollHeight);
 
       let lineIdx = 0;
       members.forEach(child => {
         [child.parentId, child.otherParentId].filter(Boolean).forEach((pid, pIdx) => {
-          const parentEl = wrapper.querySelector(`.node[data-id="${pid}"]`);
-          const childEl = wrapper.querySelector(`.node[data-id="${child.id}"]`);
+          const parentEl = wrapper.querySelector(`.node[data-id="${pid}"]`), childEl = wrapper.querySelector(`.node[data-id="${child.id}"]`);
           if (!parentEl || !childEl) return;
-
-          const pRect = parentEl.getBoundingClientRect();
-          const cRect = childEl.getBoundingClientRect();
-          const startX = (pRect.left + pRect.width / 2) - wrapRect.left;
-          const startY = pRect.bottom - wrapRect.top;
-          const endX = (cRect.left + cRect.width / 2 + (pIdx === 1 ? 14 : 0)) - wrapRect.left;
-          const endY = cRect.top - wrapRect.top;
+          const pRect = parentEl.getBoundingClientRect(), cRect = childEl.getBoundingClientRect();
+          const startX = (pRect.left + pRect.width / 2) - wrapRect.left, startY = pRect.bottom - wrapRect.top;
+          const endX = (cRect.left + cRect.width / 2 + (pIdx === 1 ? 14 : 0)) - wrapRect.left, endY = cRect.top - wrapRect.top;
           const midY = startY + (endY - startY) / 2;
-
           const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
           path.setAttribute('d', `M ${startX} ${startY} C ${startX} ${midY}, ${endX} ${midY}, ${endX} ${endY}`);
           path.classList.add('connector-path');
           if (child.relationStatus && child.relationStatus !== 'Kandung') path.classList.add('adopted-line');
           svg.appendChild(path);
-
           if (animate) {
             const len = path.getTotalLength();
-            path.style.strokeDasharray = len;
-            path.style.strokeDashoffset = len;
-            path.style.animationDelay = `${0.25 + lineIdx * 0.06}s`;
-            path.classList.add('animate-line');
+            path.style.strokeDasharray = len; path.style.strokeDashoffset = len;
+            path.style.animationDelay = `${0.25 + lineIdx * 0.05}s`; path.classList.add('animate-line');
           }
           lineIdx++;
         });
@@ -1121,36 +1181,29 @@
     function exportData() {
       const blob = new Blob([JSON.stringify(members, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'silsilah-keluarga-v5.json';
-      a.click();
+      const a = document.createElement('a'); a.href = url; a.download = 'silsilah-keluarga-v8.json'; a.click();
       URL.revokeObjectURL(url);
     }
 
     function importData(event) {
-      const file = event.target.files[0];
-      if (!file) return;
+      if (!requireAdmin()) { event.target.value = ''; return; }
+      const file = event.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = e => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported)) {
-            members = imported;
-            saveToStorage();
-            render(true);
-            alert('Data silsilah berhasil diimpor!');
-          }
-        } catch {
-          alert('Format file JSON tidak valid.');
-        }
+          if (Array.isArray(imported)) { members = imported; saveToStorage(); render(true); alert('Data silsilah berhasil diimpor!'); }
+        } catch { alert('Format file JSON tidak valid.'); }
       };
       reader.readAsText(file);
     }
 
     window.addEventListener('resize', () => { if (activeView === 'tree') drawConnections(false); });
     setSpouseRows([]);
-    render(true);
+    ensureDefaultPinHash().then(() => {
+      applyAdminUI();
+      render(true);
+    });
   </script>
 </body>
 </html>
